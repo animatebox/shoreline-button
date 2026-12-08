@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shoreline Button</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --page-bg: #0b0b0c;
+        --page-fg: #f3f1ec;
+        --page-soft: rgba(243, 241, 236, 0.28);
+        --page-panel: #141416;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      body {
+        margin: 0;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        font-optical-sizing: auto;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .hint {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 10;
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--page-soft);
+        pointer-events: none;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        background: #1c1c1f;
+      }
+
+      @media (min-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .cell {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 50vh;
+        min-height: 50dvh;
+        padding: 2.5rem 1.5rem;
+        background: var(--page-bg);
+      }
+
+      .cell:nth-child(even) {
+        background: var(--page-panel);
+      }
+
+      .label {
+        position: absolute;
+        top: 1.1rem;
+        left: 1.25rem;
+        margin: 0;
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--page-soft);
+        pointer-events: none;
+      }
+
+      .mount {
+        width: min(100%, 560px);
+        height: 320px;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="hint">Hover · Press</p>
+
+    <div class="grid">
+      <div class="cell">
+        <p class="label">Gradient</p>
+        <div class="mount" id="mount-gradient"></div>
+      </div>
+      <div class="cell">
+        <p class="label">Inverted fill</p>
+        <div class="mount" id="mount-invert"></div>
+      </div>
+    </div>
+
+    <script src="./shoreline-button.js"></script>
+    <script>
+      const shared = {
+        background: "#0b0b0c",
+        buttonWidth: 440,
+        buttonHeight: 140,
+        radius: 70,
+        font: { fontFamily: "DM Sans", fontWeight: 500, letterSpacing: "0.01em" },
+      };
+
+      createShorelineButton("#mount-gradient", {
+        ...shared,
+        label: "HOVER ME",
+        textColor: "#ffffff",
+        orientation: "horizontal",
+        fill: {
+          cyan: "#64B8DE",
+          coral: "#5B4AE0",
+          crimson: "#3E01DB",
+          balance: 0,
+        },
+        response: { pull: 6, ripple: 6, glint: 6 },
+      });
+
+      createShorelineButton("#mount-invert", {
+        ...shared,
+        label: "GET ACCESS",
+        textColor: "#f3f1ec",
+        fill: {
+          cyan: "#141414",
+          coral: "#3a3a3a",
+          crimson: "#5c5c5c",
+          balance: 0,
+        },
+      });
+    </script>
+  </body>
+</html>
